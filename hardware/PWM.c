@@ -1,0 +1,78 @@
+#include "stm32f10x.h"                  // Device header
+
+//频率1khz 占空比50% 精度1%的PWM波形
+
+void PWM_Init(void)
+{
+    // 1. 开启时钟
+    RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2, ENABLE);
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
+
+    // 2. 配置 PA0、PA1、PA2、PA3 为复用推挽输出
+    GPIO_InitTypeDef GPIO_InitStructure;
+
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;
+    GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0 | GPIO_Pin_1 |
+                                  GPIO_Pin_2 | GPIO_Pin_3;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+    // 3. 配置定时器时钟
+    TIM_InternalClockConfig(TIM2);
+
+    // 4. 配置时基单元
+    TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
+
+    TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
+    TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;
+    TIM_TimeBaseInitStructure.TIM_Period = 20000 - 1;
+    TIM_TimeBaseInitStructure.TIM_Prescaler = 72 - 1;
+    TIM_TimeBaseInitStructure.TIM_RepetitionCounter = 0;
+
+    TIM_TimeBaseInit(TIM2, &TIM_TimeBaseInitStructure);
+
+    // 5. 配置 PWM 输出模式
+    TIM_OCInitTypeDef TIM_OCInitStructure;
+
+    TIM_OCStructInit(&TIM_OCInitStructure);
+
+    TIM_OCInitStructure.TIM_OCMode = TIM_OCMode_PWM1;
+    TIM_OCInitStructure.TIM_OCPolarity = TIM_OCPolarity_High;
+    TIM_OCInitStructure.TIM_OutputState = TIM_OutputState_Enable;
+    TIM_OCInitStructure.TIM_Pulse = 0;
+
+    // CH1
+    TIM_OC1Init(TIM2, &TIM_OCInitStructure);
+
+    // CH2
+    TIM_OC2Init(TIM2, &TIM_OCInitStructure);
+
+    // CH3
+    TIM_OC3Init(TIM2, &TIM_OCInitStructure);
+
+    // CH4
+    TIM_OC4Init(TIM2, &TIM_OCInitStructure);
+
+    // 6. 使能定时器
+    TIM_Cmd(TIM2, ENABLE);
+}
+
+void PWM_SetCompare1(uint16_t Compare)
+{
+    TIM_SetCompare1(TIM2, Compare);
+}
+
+void PWM_SetCompare2(uint16_t Compare)
+{
+    TIM_SetCompare2(TIM2, Compare);
+}
+
+void PWM_SetCompare3(uint16_t Compare)
+{
+    TIM_SetCompare3(TIM2, Compare);
+}
+
+void PWM_SetCompare4(uint16_t Compare)
+{
+    TIM_SetCompare4(TIM2, Compare);
+}
