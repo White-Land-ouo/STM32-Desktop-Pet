@@ -6,7 +6,7 @@
 
 📸 Demo
 
-[https://github.com/White-Land-ouo/STM32-Desktop-Pet/blob/main/%E6%BC%94%E7%A4%BA.mp4](https://github.com/White-Land-ouo/STM32-Desktop-Pet/blob/main/%E6%BC%94%E7%A4%BA.mp4](https://github.com/White-Land-ouo/STM32-Desktop-Pet/blob/main/%E6%BC%94%E7%A4%BA.mp4)
+[▶ 点击观看猫猫演示视频](./演示.mp4)
 
 
 ✨r Features
